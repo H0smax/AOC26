@@ -19,7 +19,7 @@ $(objects): %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 run:
-	./$(dir)/main
+	cd $(dir) && main
 
 clean:
 	rm $(wildcard day_*/*.o) $(wildcard day_*/*.exe)
