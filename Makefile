@@ -1,6 +1,6 @@
 .PHONY: build run clean
 CC = gcc
-CFLAGS = -g -Wall -O0 -std=c23
+CFLAGS = -g -Wall -O2 -std=c23
 
 # Note for me: wildcard searches *.c files
 sources = $(wildcard $(dir)/*.c)
