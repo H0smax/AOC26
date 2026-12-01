@@ -8,7 +8,7 @@ sources = $(wildcard $(dir)/*.c)
 objects = $(sources:.c=.o)
 
 # Argument given in cli
-dir = day_$(day)
+dir = days/day_$(day)
 
 
 build: $(objects)
