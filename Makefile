@@ -2,19 +2,21 @@
 CC = gcc
 CFLAGS = -g -Wall -O0 -std=c23
 
-sources = $(wildcard $(dir)/*.c) # Note for me: wildcard searches *.c files
-objects = $(sources:.c=.o) # Sustitution, not search
-dir = day_$(day) # Argument given in cli
+# Note for me: wildcard searches *.c files
+sources = $(wildcard $(dir)/*.c)
+# Sustitution, not search
+objects = $(sources:.c=.o)
+
+# Argument given in cli
+dir = day_$(day)
 
 
 build: $(objects)
-	ifndef day
-	$(error No day selected: Use make day=N)
-	endif
+	$(if $(day),,$(error No day selected: Use make day=N))
 	$(CC) $^ -o ./$(dir)/main
 
 $(objects): %.o: %.c
-	$(CC) -c $^ -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 run:
 	./$(dir)/main

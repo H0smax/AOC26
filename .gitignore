@@ -1,2 +1,7 @@
+# C compiled stuff
 *.exe
 *.o
+
+# AoC private files to avoid leak
+sample.txt
+input.txt
