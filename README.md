@@ -13,3 +13,10 @@ For this day, I would like to redo it reducing time and space complexity, since 
 ---
 
 After some changes, I managed to reduce the duplicated sequence of if-elses between phase one and two and convert them into a function depending on the comparator sign. It's a small step. Still need to do a lot of improvements with the algorithm in general since it loops through the file many times: line count, struct initialization (not with file but still does N iterations) and the classification algorithm. I think the main part is $O(N)$ and that could be reduced.
+
+### Day two
+I'm happy with the small improvements between day one and two. I could reuse a few lines to read the file but also managed to do this day in one file read. For part two I was thinking about reading the file again to prepare some kind of sorting, but it was easier to do just counting frequencies and doing some math behind. This, way, I got $O(N)$ for the first part and $O(6)$ for the second one.
+
+The part that I like less from the code is the big switch just to assign an index. I could try to do some sort of mapping and make the code a bit cleaner.
+
+These two days are related to counting amounts of items. A friend told me that a hash table could be a better option for this kind of puzzle. Next time, I'll try to implement it if the situation fits.
