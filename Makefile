@@ -19,7 +19,10 @@ $(objects): %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 run:
-	cd $(dir) && main
+	cd $(dir) && main input.txt
+
+test:
+	cd $(dir) && main sample.txt
 
 clean:
 	rm $(wildcard day_*/*.o) $(wildcard day_*/*.exe)
