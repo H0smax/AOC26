@@ -20,3 +20,12 @@ I'm happy with the small improvements between day one and two. I could reuse a f
 The part that I like less from the code is the big switch just to assign an index. I could try to do some sort of mapping and make the code a bit cleaner.
 
 These two days are related to counting amounts of items. A friend told me that a hash table could be a better option for this kind of puzzle. Next time, I'll try to implement it if the situation fits.
+
+### Day t(h)ree
+Today was a long day. I've been busy and had to do the puzzle in between other tasks. This time, as my first thought was to use dynamic arrays, decided to go with C++ instead of C and use the well-known vectors. The algorithm for part one was pretty easy to do, but the hard time came with the second puzzle. I thought the second part would be related to grid with border wrapping, but the rotated squares hit me very hard.
+
+First, I thought about working with angles an a lot of math. Then, I tried with displacements. Then, came back to angles and so on for the rest of the day. I managed to figure that I've been spending too much time for the algorithm but the real problem was the limit I choose in a for loop. Just that. Changed that limit and worked correctly.
+
+I'm sure there are better and more optimized ways to do these puzzles, but I'm happy to solve them with my own head. At least, I got a cool visualization in terminal for the second part.
+
+Note for me: I need to update Makefile to allow C++ files. I've been compiling manually this time.
