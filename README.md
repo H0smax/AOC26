@@ -1,7 +1,7 @@
 # Advent of Code 2026
 Welcome to my Advent of Code repository! Here, I will upload my programs to solve the puzzles.
 
-My goal for this year is to try to relearn C. All my past AoC have been written using Python to focus on write few program lines. This time, I will try to focus on learning again.
+My goal for this year is to try to relearn C/C++ or even learn other languages. All my past AoC have been written using Python to focus on write few program lines. This time, I will try to focus on learning again.
 
 ## Day impressions
 ### Day one
@@ -29,3 +29,15 @@ First, I thought about working with angles an a lot of math. Then, I tried with 
 I'm sure there are better and more optimized ways to do these puzzles, but I'm happy to solve them with my own head. At least, I got a cool visualization in terminal for the second part.
 
 Note for me: I need to update Makefile to allow C++ files. I've been compiling manually this time.
+
+### Day four
+At the start of the problem I really missed Python. Doing whatever I needed with lists, sorting, swapping, etc. in a single line makes the work easier. This time I also decided to go with C++ to keep using dynamic vectors and force myself to avoid falling in the confort zone with Python.
+
+I started to think about making classes. Organizing code and making it more modular. It was a relief that I didn't. The second part wasn't about the instructions themselves, but the same counter as first one. In fact, I didn't write any code for the second part. Just modified the file to remove the newlines (and I hope most of the people did the same). The algorithm for this puzzle was pretty hard to figure. My first thought was: "What if I use my ASIC from my final degree project to solve it?" I did some architectures in the past to accelerate dynamic programming, and the main problem was related to the Longuest Common Subsequent. But this case is the opposite, the alphabet is different and it would take some days to modify, so I chose software over hardware.
+
+Then, I thought about relations between the number of ? and the number of fixed letters. There could be an approach using them, but I thought it would be really hard do follow. Then, I went with the idea of dynamic programming: what if I read each position incrementally and compare with the already done barcode? This could be a nice approach, but I felt like the time complexity would increase a lot, since each iteration involves reading all past elements.
+
+The final approach was a bit harder to understand and very risky for the second part. If the second part were about modifying the instruction, wrapping or considering the value of the color, then I would need to redo the code again.
+The algorithm considers the minimum length of the instruction and then check if any letter overlaps in that length, looping until all the letters have their corresponding location. In case there is overlap (i.e rvrb and length 1, after checking r, v has no space so it overlaps with r in the vector. Or length 2, when checking b, it takes the same place as v, so the overlap makes that length not valid). ?'s are not swapped with a letter if not needed. Instead, they are just elements on the vector that are swapped just if a letter takes their position.
+
+TLDR: It was a hard morning, but I'm happy with the result. 
